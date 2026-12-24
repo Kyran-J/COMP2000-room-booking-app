@@ -1,5 +1,6 @@
 package com.example.comp2000setexercisexmls;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -19,6 +20,31 @@ public class ViewBookings extends AppCompatActivity {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
+        });
+
+        findViewById(R.id.btnEditBooking1).setOnClickListener(v -> {
+            Intent intent = new Intent(this, EditBooking.class);
+            startActivity(intent);
+        });
+
+        findViewById(R.id.btnEditBooking2).setOnClickListener(v -> {
+            Intent intent = new Intent(this, EditBooking.class);
+            startActivity(intent);
+        });
+
+        findViewById(R.id.btnEditBooking3).setOnClickListener(v -> {
+            Intent intent = new Intent(this, EditBooking.class);
+            startActivity(intent);
+        });
+
+        findViewById(R.id.btnEditBooking4).setOnClickListener(v -> {
+            Intent intent = new Intent(this, EditBooking.class);
+            startActivity(intent);
+        });
+
+        findViewById(R.id.navBook).setOnClickListener(v -> {
+            Intent intent = new Intent(this, BookRoom.class);
+            startActivity(intent);
         });
     }
 }
