@@ -30,6 +30,11 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
+        findViewById(R.id.tvCreateAccount).setOnClickListener(v -> {
+            Intent intent = new Intent(this, CreateAccount.class);
+            startActivity(intent);
+        });
+
         findViewById(R.id.btnLogin).setOnClickListener(v -> {
             EditText etUsername = findViewById(R.id.etEmail);
             String url = "http://10.240.72.28/comp2000/coursework/read_user/25115652/"
