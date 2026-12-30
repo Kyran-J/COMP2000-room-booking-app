@@ -2,12 +2,17 @@ package com.example.comp2000setexercisexmls;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.List;
 
 public class BookRoom extends AppCompatActivity {
 
@@ -28,16 +33,18 @@ public class BookRoom extends AppCompatActivity {
             startActivity(intent);
         });
 
-        findViewById(R.id.btnSelectRoom1).setOnClickListener(v -> {
-            Intent intent = new Intent(this, RequestRoom.class);
-            intent.putExtra("roomName", "Room 1");
-            startActivity(intent);
-        });
+        List<Room> rooms = Room.getAllRooms();
 
-        findViewById(R.id.btnSelectRoom2).setOnClickListener(v -> {
+        RecyclerView rvRooms = findViewById(R.id.rvRooms);
+        rvRooms.setLayoutManager(new LinearLayoutManager(this));
+        rvRooms.setAdapter(new RoomAdapter(rooms, room -> {
             Intent intent = new Intent(this, RequestRoom.class);
-            intent.putExtra("roomName", "Room 2");
+            intent.putExtra("roomId", room.id);
+            intent.putExtra("roomName", room.name);
+            intent.putExtra("username", getIntent().getStringExtra("username"));
             startActivity(intent);
-        });
+        }));
+
+        ((TextView) findViewById(R.id.tvResultsCount)).setText(rooms.size() + " rooms available");
+        };
     }
-}
